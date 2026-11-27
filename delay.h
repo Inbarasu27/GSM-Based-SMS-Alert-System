@@ -2,14 +2,18 @@ void delay_ms(unsigned int );
 void delay_sec(unsigned int );
 void delay_ms(unsigned int ms)
 {
-    unsigned int i;
-	for( ;ms>0;ms--)
-	for(i=12000;i>0;i--);
+    T0PR=15000-1;
+	T0TCR=0x01;
+	while(T0TC<ms);
+	T0TCR|=(1<<1);
+	T0TCR=0x00;
 }
 
 void delay_sec(unsigned int s)
 {
-  unsigned int i;
-  for( ;s>0;s--)
-  for(i=12000000;i>0;i--);
+	T0PR=15000000-1;
+	T0TCR=0x01;
+	while(T0TC<s);
+	T0TCR|=(1<<1);
+	T0TCR=0x00;
 }
